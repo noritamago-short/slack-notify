@@ -1,0 +1,13 @@
+name: Weekly Slack Notification
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Slack message
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data '{"text":"<!channel>\n【来週分 対応確認表ご入力のお願い】\nお世話になっております！\nご対応可能な日時を、スプレッドシート内のプルダウンよりご入力いただけますと幸いです\n\n▼動画編集対応確認表\nhttps://docs.google.com/spreadsheets/d/1Q2kdkjcOhhyxZ7Xl6AkktdKY1Rq8iF6pxXyQrA64g_U/edit?usp=sharing\n\nお手数おかけいたしますが、よろしくお願いいたします！"}' \
+          ${{ secrets.SLACK_WEBHOOK_URL }}
